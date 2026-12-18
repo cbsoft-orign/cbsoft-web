@@ -81,27 +81,28 @@ export const COMPANY_INFO = {
 };
 
 /**
- * Editable contact configuration.
- * Replace placeholder entries below with official Cbsoft contact credentials when ready.
+ * Official Cbsoft contact configuration.
  */
 export const CONTACT_DETAILS: CompanyContactField[] = [
   {
     label: 'Official Email',
-    value: 'contact@cbsoft-team.example',
-    configured: false,
-    helper: 'Placeholder email — update in src/data/company.ts before public launch.',
+    value: 'info@cbsoftlabs.com',
+    configured: true,
+    href: 'mailto:info@cbsoftlabs.com',
+    helper: 'Direct inquiries, project proposals, and general support.',
   },
   {
     label: 'Phone Number',
-    value: 'Pending configuration',
-    configured: false,
-    helper: 'Add official company phone line in src/data/company.ts.',
+    value: '0793508283 / 0734272918',
+    configured: true,
+    href: 'tel:0793508283',
+    helper: 'Available for calls and project consultations.',
   },
   {
     label: 'Office Location',
-    value: 'Remote-First Engineering Team',
-    configured: false,
-    helper: 'Configure physical office address in src/data/company.ts when applicable.',
+    value: 'Kigali, Rwanda',
+    configured: true,
+    helper: 'Serving clients across Rwanda and worldwide.',
   },
 ];
 

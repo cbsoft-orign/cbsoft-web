@@ -155,11 +155,36 @@ export function Footer() {
             <div className="border-t border-white/10 pt-5 space-y-2 text-xs text-slate-400">
               <div className="flex items-center gap-2">
                 <Mail className="h-3.5 w-3.5 text-brand-electric shrink-0" aria-hidden="true" />
-                <span>{CONTACT_DETAILS[0].value}</span>
+                {CONTACT_DETAILS[0].href ? (
+                  <a
+                    href={CONTACT_DETAILS[0].href}
+                    className="hover:text-white transition-colors"
+                  >
+                    {CONTACT_DETAILS[0].value}
+                  </a>
+                ) : (
+                  <span>{CONTACT_DETAILS[0].value}</span>
+                )}
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="h-3.5 w-3.5 text-brand-electric shrink-0" aria-hidden="true" />
-                <span>{CONTACT_DETAILS[1].value}</span>
+                <span>
+                  {CONTACT_DETAILS[1].value
+                    .split('/')
+                    .map((n) => n.trim())
+                    .filter(Boolean)
+                    .map((num, idx) => (
+                      <span key={num}>
+                        {idx > 0 && ' / '}
+                        <a
+                          href={`tel:${num.replace(/\s+/g, '')}`}
+                          className="hover:text-white transition-colors"
+                        >
+                          {num}
+                        </a>
+                      </span>
+                    ))}
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <MapPin className="h-3.5 w-3.5 text-brand-electric shrink-0" aria-hidden="true" />

@@ -237,8 +237,7 @@ export function Contact() {
                   Contact Information
                 </h2>
                 <p className="mt-2 text-sm text-ink-muted">
-                  Centralized company details are editable in{' '}
-                  <code className="font-mono text-xs">src/data/company.ts</code>.
+                  Reach out directly via email, phone, or stop by to discuss your next project.
                 </p>
 
                 <div className="mt-6 space-y-5">
@@ -249,6 +248,10 @@ export function Contact() {
                         : detail.label.includes('Phone')
                           ? Phone
                           : MapPin;
+                    const phoneNumbers = detail.label.includes('Phone')
+                      ? detail.value.split('/').map((n) => n.trim()).filter(Boolean)
+                      : null;
+
                     return (
                       <div key={detail.label} className="flex items-start gap-3.5">
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-primary/10 text-brand-primary">
@@ -259,7 +262,28 @@ export function Contact() {
                             {detail.label}
                           </p>
                           <p className="mt-0.5 text-sm font-semibold text-navy-950">
-                            {detail.value}
+                            {phoneNumbers && phoneNumbers.length > 1 ? (
+                              phoneNumbers.map((num, idx) => (
+                                <span key={num}>
+                                  {idx > 0 && <span className="text-ink-muted"> / </span>}
+                                  <a
+                                    href={`tel:${num.replace(/\s+/g, '')}`}
+                                    className="hover:text-brand-primary transition-colors"
+                                  >
+                                    {num}
+                                  </a>
+                                </span>
+                              ))
+                            ) : detail.href ? (
+                              <a
+                                href={detail.href}
+                                className="hover:text-brand-primary transition-colors"
+                              >
+                                {detail.value}
+                              </a>
+                            ) : (
+                              detail.value
+                            )}
                           </p>
                           <p className="mt-0.5 text-xs text-ink-muted">{detail.helper}</p>
                         </div>
@@ -291,21 +315,6 @@ export function Contact() {
                     </li>
                   ))}
                 </ul>
-              </div>
-
-              {/* Submission Architecture Note */}
-              <div className="rounded-2xl border border-slate-200 bg-white p-7">
-                <h2 className="flex items-center gap-2 font-display text-base font-bold text-navy-950">
-                  <Info className="h-4 w-4 text-brand-primary" aria-hidden="true" />
-                  Submission Integration Mode
-                </h2>
-                <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-                  This form posts to <code className="font-mono">POST /api/contact</code> with
-                  server-side validation and honeypot spam protection. Configure{' '}
-                  <code className="font-mono">CONTACT_WEBHOOK_URL</code> in your environment to
-                  forward inquiries to an external email or CRM service; when unset, submissions run
-                  in validated local development mode.
-                </p>
               </div>
             </aside>
 

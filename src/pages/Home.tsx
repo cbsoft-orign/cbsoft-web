@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Play } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ExternalLink, Play } from 'lucide-react';
 import workspaceImg from '../assets/images/about_workspace_1795619441269.jpg';
 import { LaptopMockup } from '../components/Brand/LaptopMockup';
 import { ResponsiveImage } from '../components/Media/ResponsiveImage';
@@ -253,7 +253,7 @@ export function Home() {
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-slate-100">
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
                     <Link
                       to={`/products/${product.slug}`}
                       className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-primary hover:text-brand-magenta transition-colors"
@@ -261,6 +261,17 @@ export function Home() {
                       View Details
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
+                    {product.externalUrl && (
+                      <a
+                        href={product.externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted hover:text-navy-950 transition-colors whitespace-nowrap"
+                      >
+                        Visit
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>

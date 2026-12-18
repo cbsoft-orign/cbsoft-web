@@ -149,10 +149,22 @@ export function ProductDetails() {
                     <dt className="text-ink-muted">Status</dt>
                     <dd className="font-semibold text-brand-primary">{product.status}</dd>
                   </div>
-                  <div className="flex justify-between py-3">
+                  <div className="flex justify-between gap-4 py-3">
                     <dt className="text-ink-muted">Public URL</dt>
-                    <dd className="font-medium text-ink-body">
-                      {product.externalUrl ? 'Available' : 'In preparation'}
+                    <dd className="font-medium text-ink-body text-right">
+                      {product.externalUrl ? (
+                        <a
+                          href={product.externalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-brand-primary hover:text-brand-magenta transition-colors"
+                        >
+                          {product.externalUrl.replace(/^https?:\/\//, '')}
+                          <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        </a>
+                      ) : (
+                        'In preparation'
+                      )}
                     </dd>
                   </div>
                 </dl>

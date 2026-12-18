@@ -70,6 +70,7 @@ export const PRODUCTS: ProductItem[] = [
     ],
     image: nozaAiImg,
     imageAlt: 'Noza AI retail point-of-sale tablet displaying inventory analytics and voice waveform on a shop counter',
+    externalUrl: 'https://noza.cbsoftlabs.com',
   },
   {
     slug: 'medibot',
@@ -97,6 +98,7 @@ export const PRODUCTS: ProductItem[] = [
     ],
     image: medibotImg,
     imageAlt: 'MediBot tablet showing healthcare pharmacy locator map and inventory metrics on a modern pharmacy counter',
+    externalUrl: 'https://medibotrw.vercel.app',
   },
   {
     slug: 'autocut-ai',
@@ -124,6 +126,7 @@ export const PRODUCTS: ProductItem[] = [
     ],
     image: autocutAiImg,
     imageAlt: 'AutoCut AI multi-track video timeline and audio waveform editor on an ultrawide studio monitor',
+    externalUrl: 'https://autoapp.ai.studio',
   },
   {
     slug: 'toolmora',
@@ -151,6 +154,7 @@ export const PRODUCTS: ProductItem[] = [
     ],
     image: toolmoraImg,
     imageAlt: 'ToolMora laptop workspace displaying modular client-side utility tool cards',
+    externalUrl: 'https://toolmora.vercel.app',
   },
   {
     slug: 'ikobuild',
@@ -205,6 +209,7 @@ export const PRODUCTS: ProductItem[] = [
     ],
     image: unimarketImg,
     imageAlt: 'UniMarket campus e-commerce app on a smartphone alongside a laptop, textbook, and scientific calculator',
+    externalUrl: 'https://unimarketrw.vercel.app',
   },
 ];
 
